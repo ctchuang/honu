@@ -329,7 +329,9 @@ final class Shell {
         }
     }
 
-    /// Moves `bubble`, picking it up if it is not yet. Holding it over the
+    /// Moves `bubble`, picking it up if it is not yet, which lifts it off the
+    /// desk: see-through, and no bubble pushes another until it is let go,
+    /// so taking it to the octopus disturbs nothing. Holding it over the
     /// octopus shrinks it, and letting go there deletes it. Where the pointer
     /// is decides, not where the bubble is, so only a deliberate drop deletes.
     func dragBubble(

@@ -14,12 +14,14 @@ struct DeleteTests {
         let aside = CGPoint(x: home.x + 100, y: home.y)
         shell.dragBubble(bubble, by: CGSize(width: 30, height: 0), pointer: home)
         #expect(!shell.octopus.isSummoned, "came up for a nudge")
+        #expect(bubble.isLifted, "not lifted off the desk")
         shell.dragBubble(bubble, by: CGSize(width: 100, height: 0), pointer: aside)
         #expect(shell.octopus.isSummoned && shell.octopus.offer == .bubble)
         #expect(!bubble.isDoomed && !shell.octopus.isEager)
 
         shell.endBubbleDrag(pointer: aside)
         #expect(!bubble.isSwallowed && bubble.center == aside)
+        #expect(!bubble.isLifted, "still lifted once put down")
         #expect(!shell.octopus.isSummoned && !shell.trash.canUndo)
         #expect(!shell.octopus.inReach(shell.octopus.middle), "stayed up")
     }

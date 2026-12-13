@@ -3,7 +3,9 @@ import Foundation
 /// Bubble motion: momentum after a throw, soft pushing between crowded
 /// bubbles, and bounces off the screen edges. Left alone, a bubble stays
 /// where it is put, as a window does. Bubbles flying out of the turtle or
-/// into the octopus follow their own path and are left alone.
+/// into the octopus follow their own path and are left alone. While a drag
+/// has a bubble lifted off the desk, no bubble pushes another, so taking it
+/// to the octopus across a crowded desk disturbs nothing.
 enum Physics {
     /// Velocity decay rate (1/s); higher stops a thrown bubble sooner.
     static let friction = 4.0
@@ -64,7 +66,11 @@ enum Physics {
         var accel = [CGPoint](repeating: .zero, count: bubbles.count)
         var pushes: [(i: Int, j: Int, push: Double, direction: CGPoint)] = []
 
-        for i in bubbles.indices where bubbles[i].isFree {
+        // A bubble lifted off the desk pushes nothing, and neither do the
+        // others meanwhile: on a crowded desk they would spread into the
+        // room it left, and be shoved back when it is put down.
+        let pushing = !bubbles.contains { $0.isLifted }
+        for i in bubbles.indices where pushing && bubbles[i].isFree {
             for j in bubbles.indices where j > i && bubbles[j].isFree {
                 let (a, b) = (bubbles[i], bubbles[j])
                 let (dist, axis, lean) = separation(a, b)

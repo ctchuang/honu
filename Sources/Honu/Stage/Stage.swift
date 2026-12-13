@@ -89,11 +89,12 @@ final class Stage {
 
     // MARK: Dragging
 
-    /// Picks up `bubble`, which moves to the top.
+    /// Picks up `bubble`, which moves to the top and is lifted off the desk.
     func startDrag(_ bubble: Bubble) {
         guard !isResizing else { return }
         raise(bubble)
         drag = (bubble, bubble.center)
+        withAnimation(.easeOut(duration: 0.15)) { bubble.isLifted = true }
     }
 
     /// How far the dragged bubble is from where it was picked up.
@@ -115,9 +116,14 @@ final class Stage {
         }
     }
 
-    /// Lets go of the dragged bubble, returning it and where it was picked up.
+    /// Lets go of the dragged bubble, returning it and where it was picked
+    /// up. Put down, it is solid again, and the bubbles push each other
+    /// apart again, away from it where it lies on them.
     func endDrag() -> (bubble: Bubble, home: CGPoint)? {
         defer { drag = nil }
+        if let bubble = drag?.bubble, bubble.isLifted {
+            withAnimation(.easeOut(duration: 0.15)) { bubble.isLifted = false }
+        }
         return drag
     }
 

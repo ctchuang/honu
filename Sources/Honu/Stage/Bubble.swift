@@ -29,6 +29,11 @@ final class Bubble: Identifiable {
     @ObservationIgnored let viewState: AnyObject?
     /// Held over the octopus, where letting go deletes it; it shrinks.
     var isDoomed = false
+    /// Being dragged: it is lifted off the desk, see-through, and passes over
+    /// the other bubbles, which stay as they are until it is put down.
+    var isLifted = false
+    /// How see-through a lifted bubble is.
+    static let liftedOpacity = 0.5
     /// Dropped on the octopus: on its way into the mouth or out of sight in
     /// the stomach, until it is forgotten or spat back.
     private(set) var isSwallowed = false

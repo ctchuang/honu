@@ -22,6 +22,10 @@ struct BubbleView: View {
         let appearance = shell.appearance(of: bubble)
         content(appearance: appearance, title: shell.title(of: bubble))
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            // Lifted off the desk by a drag, it is see-through. Liquid Glass
+            // takes no opacity, so the content fades here and the glass
+            // turns clear (`glassStyle`).
+            .opacity(bubble.isLifted ? Bubble.liftedOpacity : 1)
             // While the glass wobbles like jelly, the content squashes and
             // stretches with it.
             .transformEffect(bubble.contentTransform)
@@ -72,8 +76,11 @@ struct BubbleView: View {
     }
 
     private func glassStyle(_ appearance: Appearance) -> Glass {
-        let glass: Glass = appearance.tint.map { .regular.tint($0) } ?? .regular
-        return glass.interactive()
+        let base: Glass = bubble.isLifted ? .clear : .regular
+        let tint = appearance.tint.map {
+            bubble.isLifted ? $0.opacity(Bubble.liftedOpacity) : $0
+        }
+        return (tint.map { base.tint($0) } ?? base).interactive()
     }
 
     private func content(appearance: Appearance, title: String) -> some View {

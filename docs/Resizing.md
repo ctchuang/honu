@@ -83,9 +83,9 @@ past a rounded corner still goes to whatever is below.
 - The opposite edge or corner stays put, as with a window: dragging the
   right edge moves only the right edge, so the bubble's center moves by
   half as much.
-- The bubble is held: it pushes the bubbles it grows into aside, as a
-  dragged bubble does, but is not pushed itself. Once let go, it is
-  physical again.
+- The bubble is held: it pushes the bubbles it grows into aside (unlike a
+  dragged bubble, which is lifted off the desk and pushes nothing), but
+  is not pushed itself. Once let go, it is physical again.
 - Its size stays between the microapp's minimum (`minSize`, about 240 by
   160 points unless the microapp says otherwise) and the screen, less a
   margin, and the whole bubble stays on screen.

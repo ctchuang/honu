@@ -198,24 +198,64 @@ struct PhysicsTests {
     }
 
     @Test func aHeldBubbleFollowsThePointerNotThePhysics() {
-        let (held, other) = (small(500), small(520))
+        let held = small(500)
         stage.startDrag(held)
         stage.dragged(by: .zero, velocity: CGSize(width: 1000, height: 0), doomed: false)
         simulate(1)
         #expect(held.center == CGPoint(x: 500, y: 500))
-        #expect(other.center.x > 600, "the held bubble did not push")
         // Let go, it keeps the pointer's speed.
         _ = stage.endDrag()
         simulate(0.1)
         #expect(held.center.x > 520)
     }
 
-    @Test func aHeldBubblePushesABigOneAside() {
+    @Test func aDraggedBubblePushesNothingUntilItIsPutDown() {
+        let (held, other) = (small(500), small(520))
+        stage.startDrag(held)
+        #expect(held.isLifted)
+        stage.dragged(by: .zero, doomed: false)
+        simulate(1)
+        #expect(other.center == CGPoint(x: 520, y: 500), "the lifted bubble pushed")
+        #expect(other.outline == nil, "the lifted bubble set its neighbor wobbling")
+        // Put down, it is solid again and pushes what it lies on.
+        _ = stage.endDrag()
+        #expect(!held.isLifted)
+        simulate(1)
+        #expect(other.center.x - held.center.x > 90, "they still overlap")
+    }
+
+    /// On a desk with more bubbles than it has room for, taking one away
+    /// leaves the others as they are, rather than spreading into its place.
+    @Test func noBubbleMovesWhileOneIsDraggedAcrossACrowdedDesk() {
+        let stage = Stage(size: CGSize(width: 1728, height: 1017))
+        let bubbles = (0..<14).map {
+            stage.add(
+                target: ViewTarget(app: AppID("test"), item: ItemID(rawValue: $0)),
+                center: CGPoint(x: 200 + Double($0 % 5) * 330, y: 200 + Double($0 / 5) * 300),
+                appearance: Appearance(size: CGSize(width: 380, height: 420)), viewState: nil)
+        }
+        for _ in 0..<1200 { stage.step(dt: Self.dt) }
+        let held = bubbles[6]
+        let before = bubbles.map(\.center)
+        stage.startDrag(held)
+        for step in 0..<120 {
+            stage.dragged(by: CGSize(width: 4.0 * Double(step), height: 0), doomed: false)
+            stage.step(dt: Self.dt)
+        }
+        for (bubble, place) in zip(bubbles, before) where bubble !== held {
+            #expect(bubble.center == place)
+        }
+    }
+
+    @Test func aBubblePutDownOnABigOnePushesItAside() {
         let (held, big) = (small(1000), bubble(1150))
         stage.startDrag(held)
+        simulate(1)
+        #expect(big.center == CGPoint(x: 1150, y: 500), "pushed while the other was held")
+        _ = stage.endDrag()
         simulate(2)
-        #expect(held.center == CGPoint(x: 1000, y: 500))
-        #expect(big.frame.minX > held.frame.maxX - 30, "the big one was not pushed aside")
+        #expect(big.frame.minX > held.frame.maxX, "they still overlap")
+        #expect(big.center.x - 1150 < 1000 - held.center.x, "the big one moved more")
     }
 
     @Test func aGrowingBubblePushesItsNeighborAsideWithoutMoving() {

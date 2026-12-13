@@ -116,15 +116,16 @@ about a second, its content squashing along. See `Jelly.md`.
 
 | Input | Result |
 |---|---|
-| Drag the title | Moves it; let go while moving, it glides on. Dragging the content does not move it, so the content can drag things of its own, such as a map. |
+| Drag the title | Moves it; let go while moving, it glides on. While dragged, it is lifted off the desk: half see-through (its content fades and its glass turns clear), and passing over the other bubbles, none of which pushes another meanwhile, so taking one to the octopus across a crowded desk leaves the rest as they are. Put down, it is solid again, and the bubbles push each other apart once more. Dragging the content does not move it, so the content can drag things of its own, such as a map. |
 | Drag the rim (the glass around the content), or a corner | Resizes it, as a window: the opposite edge stays put, and the bubbles it grows into are pushed aside. The pointer shows the system's resize cursor there. |
 | Double-click the title | Zooms it, as a window: from the size the user chose to the size its microapp asks for, and back. |
 | Press anywhere on it | Brings it to the top, over every other bubble. |
 
 **Octopus.** Rises from the bottom corner away from the turtle once a
 bubble is dragged a little way, or a microapp is dragged out of
-the launcher. Its speech bubble says what letting go will do. Letting go
-with the pointer within its reach swallows the bubble (or uninstalls the
+the launcher. Its speech bubble says what letting go will do. A bubble
+held with the pointer within its reach shrinks. Letting go
+there swallows the bubble (or uninstalls the
 microapp, with all its bubbles). For five seconds it shows "Click to
 undo"; clicking it, or ⌘Z, spits back what it swallowed, where it was.
 
